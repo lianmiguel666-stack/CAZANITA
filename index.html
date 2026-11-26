@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cazanita</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: vitrine de marca. Faixas grandes de foto, carrosséis que deslizam e figurinhas coloridas só como tempero. */
+:root {
+  --white: #fbf9f3;
+  --off: #f3efe6;
+  --ink: #0d0d0d;
+  --ink-2: #1b1a19;
+  --grey: #6b6761;
+  --line-c: #d9d3c7;
+  --red: #ff4fae;
+  --pink: #ff4fae;
+  --yellow: #ffd23a;
+  --green: #8fe03a;
+  --blue: #2f5cff;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --hand: "Permanent Marker", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: .95; margin: 0; text-transform: uppercase; text-wrap: balance; letter-spacing: .005em; }
+p { margin: 0; }
+.eyebrow { font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Faixa promo + header */
+.promo { background: var(--yellow); color: var(--ink); border-bottom: 3px solid var(--ink); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+.promo .wrap { padding-block: 9px; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--ink); color: var(--white); }
+.top .wrap { display: flex; align-items: center; gap: 18px; padding-block: 14px; min-height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: clamp(26px, 5vw, 34px); letter-spacing: .04em; line-height: 1; }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.nav { display: flex; gap: 26px; margin-left: auto; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.nav a { text-decoration: none; padding-block: 4px; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--red); }
+.bag { display: inline-flex; align-items: center; gap: 10px; flex: none; background: var(--white); color: var(--ink); border: 0; border-radius: 999px; padding: 9px 10px 9px 18px; font: 700 14px var(--body); letter-spacing: .1em; cursor: pointer; }
+.bag span { background: var(--pink); color: var(--ink); border-radius: 999px; min-width: 26px; height: 26px; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .nav { display: none; } .bag { margin-left: auto; } }
+
+/* Abas */
+.tabs { background: var(--white); border-bottom: 3px solid var(--ink); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); z-index: 45; }
+.tabs .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.tabs .wrap::-webkit-scrollbar { display: none; }
+.tab { flex: none; text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; border: 2px solid var(--ink); background: var(--white); white-space: nowrap; }
+.tab:hover { background: var(--off); }
+.tab[aria-current="page"] { background: var(--ink); color: var(--white); }
+.nav a[aria-current="page"] { border-color: var(--pink); color: var(--pink); }
+@media (min-width: 901px) { .tabs { display: none; } }
+
+/* Cabeçalho de cada aba */
+.page-hero { border-bottom: 3px solid var(--ink); overflow: hidden; position: relative; }
+.page-hero .wrap { padding-block: 64px 56px; display: grid; gap: 14px; position: relative; z-index: 2; }
+.page-hero h1 { font-size: clamp(64px, 12vw, 150px); line-height: .88; }
+.page-hero p { font-size: clamp(17px, 2vw, 20px); max-width: 52ch; }
+.page-hero .ph-st { position: absolute; right: max(20px, 6vw); top: 50%; translate: 0 -50%; width: clamp(90px, 16vw, 210px); filter: drop-shadow(6px 6px 0 rgba(13,13,13,.95)); z-index: 1; animation: bob 4.5s ease-in-out infinite; }
+.page-hero .crumb { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.page-hero .crumb a { text-decoration: none; opacity: .7; }
+.ph-yellow { background: var(--yellow); } .ph-pink { background: var(--pink); } .ph-green { background: var(--green); } .ph-blue { background: var(--blue); color: var(--white); } .ph-ink { background: var(--ink); color: var(--white); } .ph-paper { background: var(--off); }
+@media (max-width: 700px) { .page-hero .wrap { padding-block: 44px 40px; padding-right: 130px; } .page-hero .ph-st { right: 16px; width: 96px; } .page-hero p { padding-right: 0; } }
+@media (max-width: 420px) { .page-hero .wrap { padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-top: 110px; } .page-hero .ph-st { top: 22px; translate: 0 0; width: 76px; } }
+
+/* Artistas */
+.artists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.artist { border: 3px solid var(--ink); background: var(--white); box-shadow: 6px 6px 0 var(--ink); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.artist-img { aspect-ratio: 4 / 5; overflow: hidden; border-bottom: 3px solid var(--ink); position: relative; }
+.artist-img img { width: 100%; height: 100%; object-fit: cover; }
+.artist-img .st { position: absolute; right: 10px; bottom: 10px; width: 64px; filter: drop-shadow(3px 3px 0 rgba(13,13,13,.95)); }
+.artist-body { padding: 22px 24px 26px; display: grid; gap: 10px; align-content: start; }
+.artist-body h3 { font-size: 30px; overflow-wrap: anywhere; }
+.artist-body .style { display: flex; flex-wrap: wrap; gap: 6px; }
+.artist-body .style span { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--ink); }
+.artist-body p { color: var(--grey); font-size: 15px; }
+.artist-body .btn { justify-self: start; padding: 11px 18px; font-size: 13px; margin-top: 6px; }
+.guest { margin-top: 36px; border: 3px dashed var(--ink); border-radius: 18px; padding: 26px 28px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; background: var(--off); }
+.guest h3 { font-size: 30px; }
+.guest p { color: var(--grey); max-width: 56ch; }
+@media (max-width: 900px) { .artists { grid-template-columns: minmax(0, 1fr); max-width: 520px; } }
+
+/* Faixa final de contato */
+.cta-band { background: var(--pink); border-top: 3px solid var(--ink); }
+.cta-band .wrap { padding-block: 56px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; }
+.cta-band h2 { font-size: clamp(40px, 6vw, 76px); }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 28px; border-radius: 999px; border: 2px solid var(--ink); font: 700 14px var(--body); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--ink); background: var(--white); cursor: pointer; transition: transform .12s, background .12s, color .12s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-red { background: var(--pink); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.btn-ink { background: var(--ink); color: var(--white); }
+.btn-ghost { background: transparent; color: var(--white); border-color: var(--white); }
+.btn-yellow { background: var(--yellow); }
+.btn-green { background: var(--green); }
+.btn-pink { background: var(--pink); }
+
+/* Hero */
+.hero { position: relative; background: var(--ink); color: var(--white); overflow: hidden; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: .62; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,13,13,.92) 0%, rgba(13,13,13,.55) 55%, rgba(13,13,13,.15) 100%); }
+.hero .wrap { position: relative; z-index: 2; padding-block: 96px 104px; display: grid; gap: 26px; }
+.hero h1 { font-size: clamp(72px, 13vw, 176px); line-height: .86; }
+.hero h1 .o { color: transparent; -webkit-text-stroke: 2px var(--white); }
+.hero h1 .r { color: var(--pink); }
+.hero-lead { font-size: clamp(18px, 2.1vw, 22px); max-width: 34ch; color: #ecebe8; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-stickers { position: absolute; z-index: 3; right: max(24px, env(safe-area-inset-right, 0px)); bottom: 36px; display: flex; gap: 14px; align-items: end; }
+.hero-stickers svg { filter: drop-shadow(4px 4px 0 rgba(0,0,0,.9)); }
+.hero-stickers .a { width: 110px; transform: rotate(-8deg); }
+.hero-stickers .b { width: 78px; transform: rotate(10deg); animation: bob 4s ease-in-out infinite; }
+.hero-stickers .c { width: 96px; transform: rotate(-4deg); }
+@keyframes bob { 50% { translate: 0 -8px; } }
+@media (max-width: 900px) {
+  .hero .wrap { padding-block: 60px 150px; }
+  .hero::after { background: linear-gradient(180deg, rgba(13,13,13,.55) 0%, rgba(13,13,13,.88) 100%); }
+  .hero-ctas .btn { flex: 1 1 100%; }
+  .hero-stickers { left: max(20px, env(safe-area-inset-left, 0px)); right: auto; bottom: 26px; }
+  .hero-stickers .a { width: 84px; } .hero-stickers .b { width: 58px; } .hero-stickers .c { width: 70px; }
+}
+
+/* Categorias em círculo */
+.cats { border-bottom: 1px solid var(--line-c); }
+.cats .wrap { padding-block: 36px; }
+.cat-row { display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; justify-content: space-between; }
+.cat-row::-webkit-scrollbar { display: none; }
+.cat { flex: none; display: grid; justify-items: center; gap: 10px; text-decoration: none; scroll-snap-align: start; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; width: 112px; text-align: center; }
+.cat-c { width: 104px; height: 104px; border-radius: 50%; overflow: hidden; border: 3px solid var(--ink); display: grid; place-items: center; transition: transform .15s; }
+.cat:hover .cat-c { transform: scale(1.06); }
+.cat-c img { width: 100%; height: 100%; object-fit: cover; }
+.cat-c svg { width: 62%; }
+@media (max-width: 600px) { .cat { width: 84px; font-size: 11px; } .cat-c { width: 78px; height: 78px; } .cat-row { gap: 16px; justify-content: flex-start; } }
+
+/* Marquee */
+.marquee { background: var(--ink); color: var(--white); overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+.marquee-track span { font-family: var(--display); font-size: clamp(26px, 3.6vw, 40px); padding: 12px 0; white-space: nowrap; text-transform: uppercase; letter-spacing: .02em; }
+.marquee-track i { font-style: normal; color: var(--yellow); padding: 0 24px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Seções */
+section.block .wrap { padding-block: 96px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: 40px; }
+.sec-head > div { display: grid; gap: 12px; max-width: 720px; min-width: 0; }
+.sec-head h2 { font-size: clamp(48px, 7vw, 92px); }
+.sec-head p { font-size: 18px; color: var(--grey); max-width: 56ch; }
+.eyebrow.red { color: var(--ink); background: var(--pink); padding: 3px 10px; border-radius: 999px; width: fit-content; }
+@media (max-width: 600px) { section.block .wrap { padding-block: 64px; } .sec-head { margin-bottom: 28px; } }
+
+/* Carrossel de trabalhos */
+.sec-head > .car-ctrl { display: flex; gap: 10px; }
+.car-ctrl button { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); font: 700 20px var(--body); cursor: pointer; }
+.car-ctrl button:hover { background: var(--ink); color: var(--white); }
+.car { padding-right: 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, calc((100% - 3 * 20px) / 4)); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
+.work { scroll-snap-align: start; display: grid; gap: 12px; min-width: 0; text-decoration: none; }
+.work-img { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--off); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.work-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.work:hover .work-img img { transform: scale(1.05); }
+.work-tag { position: absolute; left: 12px; top: 12px; background: var(--white); color: var(--ink); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+.work-tag.red { background: var(--pink); color: var(--ink); }
+.work b { font-family: var(--display); font-weight: 400; font-size: 24px; text-transform: uppercase; line-height: 1.05; }
+.work small { display: block; color: var(--grey); font-size: 14px; }
+@media (max-width: 700px) { .car { grid-auto-columns: 74%; } .sec-head > .car-ctrl { display: none; } }
+
+/* Vídeos */
+.videos { background: var(--ink); color: var(--white); }
+.videos .sec-head p { color: #bdb8b0; }
+.vid-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.vid { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.vid-frame { position: relative; width: 100%; max-width: 100%; overflow: hidden; background: var(--ink-2); border-radius: 18px; border: 3px solid var(--white); box-shadow: 8px 8px 0 var(--pink); }
+.vid-frame.wide { aspect-ratio: 16 / 9; }
+.vid-frame.tall { aspect-ratio: 9 / 14; }
+.vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-poster { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; color: var(--white); }
+.vid-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .2s; }
+.vid-poster:hover img { opacity: .7; }
+.vid-poster .play { position: relative; width: clamp(70px, 9vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); display: grid; place-items: center; transition: transform .15s; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.vid-poster:hover .play { transform: scale(1.08); }
+.vid-poster .play svg { width: 36%; margin-left: 8%; }
+.vid-poster .src { position: absolute; left: 16px; top: 16px; background: var(--white); color: var(--ink); font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.vid-poster .hand { position: absolute; right: 18px; bottom: 16px; font: 22px var(--hand); color: var(--yellow); transform: rotate(-5deg); }
+.vid h3 { font-size: 28px; }
+.vid p { color: #bdb8b0; font-size: 15px; }
+.vid-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; color: #bdb8b0; font-size: 15px; }
+@media (max-width: 900px) { .vid-grid { grid-template-columns: minmax(0, 1fr); } .vid-frame.tall { max-width: 420px; } }
+
+/* Banner dividido: a casa */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--off); border-block: 3px solid var(--ink); }
+.split-img { position: relative; min-height: 520px; }
+.split-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.split-img .note { position: absolute; left: 20px; bottom: 20px; background: var(--white); padding: 8px 14px; font: 18px var(--hand); transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--ink); }
+.split-text { display: grid; gap: 22px; align-content: center; padding-block: 72px; padding-left: max(24px, 6vw); padding-right: max(20px, env(safe-area-inset-right, 0px), 6vw); }
+.split-text h2 { font-size: clamp(48px, 6vw, 84px); }
+.split-text p { font-size: 18px; color: var(--grey); max-width: 50ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 6px; }
+.stat b { font-family: var(--display); font-weight: 400; font-size: 44px; display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--grey); }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } .split-img { min-height: 0; aspect-ratio: 4 / 3; } .split-text { padding-block: 52px; padding-left: max(20px, env(safe-area-inset-left, 0px)); } }
+
+/* Loja de flash */
+.shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+.prod { display: grid; gap: 12px; min-width: 0; }
+.prod-art { position: relative; aspect-ratio: 1; background: var(--off); border-radius: 14px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); display: grid; place-items: center; padding: 18%; transition: background .2s; }
+.prod:nth-child(4n+2) .prod-art { background: #ffe3f1; } .prod:nth-child(4n+3) .prod-art { background: #fff3c4; } .prod:nth-child(4n) .prod-art { background: #e6f6d2; }
+.prod-art svg { width: 100%; height: 100%; filter: drop-shadow(4px 4px 0 rgba(13,13,13,.9)); }
+.prod-art .new { position: absolute; left: 12px; top: 12px; background: var(--ink); color: var(--white); font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.prod b { font-family: var(--display); font-weight: 400; font-size: 22px; text-transform: uppercase; line-height: 1.05; }
+.prod small { display: block; color: var(--grey); font-size: 14px; }
+.add { width: 100%; padding: 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--white); font: 700 13px var(--body); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.add:hover { background: var(--ink); color: var(--white); }
+.add[aria-pressed="true"] { background: var(--green); color: var(--ink); }
+.shop-note { margin-top: 32px; color: var(--grey); font-size: 15px; }
+@media (max-width: 900px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .prod b { font-size: 19px; } }
+
+/* Como funciona */
+.how { background: #efe6f0; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.step { background: var(--white); border-radius: 18px; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 30px 28px; display: grid; gap: 12px; align-content: start; }
+.step-n { font-family: var(--display); font-size: 72px; line-height: 1; color: var(--yellow); -webkit-text-stroke: 2px var(--ink); }
+.step:nth-child(2) .step-n { color: var(--pink); } .step:nth-child(3) .step-n { color: var(--green); }
+.step h3 { font-size: 30px; }
+.step p { color: var(--grey); }
+@media (max-width: 900px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Contato */
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cbox { background: var(--white); box-shadow: 6px 6px 0 var(--ink); border: 3px solid var(--ink); border-radius: 18px; padding: 28px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.cbox h3 { font-size: 26px; }
+.cbox .big { font-family: var(--display); font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1; overflow-wrap: anywhere; text-transform: uppercase; }
+.cbox p { color: var(--grey); font-size: 15px; }
+.cbox .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.cbox .btn { padding: 11px 18px; font-size: 13px; }
+.placeholder { background: repeating-linear-gradient(-45deg, #ffe0f0 0 10px, #fff 10px 20px); border: 3px dashed var(--pink); padding: 2px 8px; display: inline-block; }
+.ph-warn { background: var(--pink); color: var(--ink); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; width: fit-content; }
+.map-link { box-shadow: 6px 6px 0 var(--pink); margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--ink); color: var(--white); border-radius: 18px; padding: 22px 28px; text-decoration: none; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; }
+.map-link svg { width: 30px; flex: none; }
+.map-link span { display: flex; align-items: center; gap: 14px; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Footer */
+footer { background: var(--ink); color: var(--white); }
+footer .wrap { padding-block: 56px 40px; display: grid; gap: 28px; }
+footer .big-logo { font-family: var(--display); font-size: clamp(64px, 17vw, 230px); line-height: .85; letter-spacing: .02em; }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; color: #bdb8b0; font-size: 14px; border-top: 1px solid #333; padding-top: 22px; }
+footer .row a { color: var(--white); }
+
+/* Sacola */
+.drawer-bg { position: fixed; inset: 0; background: rgba(13,13,13,.5); z-index: 80; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--white); z-index: 90; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: calc(env(safe-area-inset-top, 0px) + 22px) max(22px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 22px) 22px; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { font-size: 40px; }
+.x { border: 2px solid var(--ink); border-radius: 50%; background: var(--white); width: 44px; height: 44px; font: 700 22px var(--body); cursor: pointer; }
+.drawer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; overflow: auto; }
+.drawer li { background: var(--off); border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.drawer li button { border: 0; background: none; font: 700 14px var(--body); text-decoration: underline; cursor: pointer; }
+.drawer .empty { color: var(--grey); }
+.drawer-foot { display: grid; gap: 10px; }
+.drawer-foot p { font-size: 14px; color: var(--grey); }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--ink); color: var(--white); padding: 12px 22px; border-radius: 999px; font-weight: 700; z-index: 100; max-width: calc(100% - 32px); }
+</style>
+
+</head>
+<body>
+<!-- Figurinhas reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-eye" viewBox="0 0 200 120"><path d="M8 60 Q100 -20 192 60 Q100 140 8 60Z" fill="#ff4fae" stroke="#111" stroke-width="8" stroke-linejoin="round"/><circle cx="100" cy="60" r="34" fill="#fbf9f3" stroke="#111" stroke-width="8"/><circle cx="100" cy="60" r="15" fill="#111"/></symbol>
+    <symbol id="i-star" viewBox="0 0 120 120"><path d="M60 6 L75 44 L115 46 L84 71 L95 112 L60 89 L25 112 L36 71 L5 46 L45 44Z" fill="#ffd23a" stroke="#111" stroke-width="7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 120 130"><path d="M60 6C29 6 8 28 8 58c0 18 8 30 20 37v25h64V95c12-7 20-19 20-37C112 28 91 6 60 6Z" fill="#8fe03a" stroke="#111" stroke-width="7" stroke-linejoin="round"/><circle cx="40" cy="58" r="15" fill="#fbf9f3" stroke="#111" stroke-width="6"/><circle cx="80" cy="58" r="15" fill="#fbf9f3" stroke="#111" stroke-width="6"/><circle cx="40" cy="58" r="6" fill="#111"/><circle cx="80" cy="58" r="6" fill="#111"/><path d="M44 98v22M60 98v22M76 98v22" stroke="#111" stroke-width="6"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 120 120"><g fill="#ffd23a" stroke="#111" stroke-width="6"><circle cx="60" cy="24" r="20"/><circle cx="94" cy="48" r="20"/><circle cx="82" cy="90" r="20"/><circle cx="38" cy="90" r="20"/><circle cx="26" cy="48" r="20"/></g><circle cx="60" cy="60" r="14" fill="#fbf9f3" stroke="#111" stroke-width="6"/></symbol>
+    <symbol id="i-snake" viewBox="0 0 100 160"><path d="M78 18c-30-14-62 4-50 30 10 22 52 18 54 50 2 30-36 46-64 36" fill="none" stroke="#111" stroke-width="24" stroke-linecap="round"/><path d="M78 18c-30-14-62 4-50 30 10 22 52 18 54 50 2 30-36 46-64 36" fill="none" stroke="#2f5cff" stroke-width="13" stroke-linecap="round"/><circle cx="80" cy="18" r="13" fill="#2f5cff" stroke="#111" stroke-width="6"/><circle cx="84" cy="15" r="3" fill="#111"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 120 130"><path d="M60 122 C20 92 6 66 10 42 C14 16 46 8 60 32 C74 8 106 16 110 42 C114 66 100 92 60 122Z" fill="#ff4fae" stroke="#111" stroke-width="7" stroke-linejoin="round"/><path d="M38 52 Q60 38 82 52 Q60 70 38 52Z" fill="#fbf9f3" stroke="#111" stroke-width="5"/><circle cx="60" cy="52" r="6" fill="#111"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 120 120"><path d="M80 10A52 52 0 1 0 110 84 42 42 0 1 1 80 10Z" fill="#fbf9f3" stroke="#111" stroke-width="7" stroke-linejoin="round"/><circle cx="52" cy="70" r="5" fill="#111"/><path d="M40 86 Q52 94 64 86" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-dagger" viewBox="0 0 60 160"><path d="M30 4 L42 100 L18 100Z" fill="#fbf9f3" stroke="#111" stroke-width="6" stroke-linejoin="round"/><rect x="6" y="98" width="48" height="12" rx="4" fill="#ff4fae" stroke="#111" stroke-width="6"/><rect x="22" y="110" width="16" height="34" fill="#ffd23a" stroke="#111" stroke-width="6"/><circle cx="30" cy="150" r="8" fill="#2f5cff" stroke="#111" stroke-width="6"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 120 120"><circle cx="60" cy="72" r="38" fill="none" stroke="#111" stroke-width="22"/><circle cx="60" cy="72" r="38" fill="none" stroke="#ffd23a" stroke-width="10"/><path d="M60 4 L80 28 L60 44 L40 28Z" fill="#8fe03a" stroke="#111" stroke-width="6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 120 120"><path d="M40 10 L10 28 L22 52 L32 46 L32 110 L88 110 L88 46 L98 52 L110 28 L80 10 Q60 26 40 10Z" fill="#fbf9f3" stroke="#111" stroke-width="7" stroke-linejoin="round"/><circle cx="60" cy="66" r="14" fill="#ff4fae" stroke="#111" stroke-width="5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#e4252b" stroke="#111" stroke-width="7"/><path d="M48 38 L84 60 L48 82Z" fill="#fbf9f3" stroke="#111" stroke-width="5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 60 80"><path d="M30 76 C10 48 4 36 4 26 A26 26 0 0 1 56 26 C56 36 50 48 30 76Z" fill="#ff4fae" stroke="#111" stroke-width="6" stroke-linejoin="round"/><circle cx="30" cy="26" r="9" fill="#fbf9f3" stroke="#111" stroke-width="5"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M20 7 C21 16 24 19 33 20 C24 21 21 24 20 33 C19 24 16 21 7 20 C16 19 19 16 20 7Z" fill="#0d0d0d"/></symbol>
+  </defs>
+</svg>
+
+<div class="promo"><div class="wrap">Agenda aberta · Rua Cândido Lopes, 304 · Curitiba</div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#i-mark"/></svg>CAZANITA</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#inicio" data-tab="inicio">Início</a>
+      <a href="#tattoo" data-tab="tattoo">Tattoo</a>
+      <a href="#artistas" data-tab="artistas">Artistas</a>
+      <a href="#loja" data-tab="loja">Loja</a>
+      <a href="#videos" data-tab="videos">Vídeos</a>
+      <a href="#casa" data-tab="casa">A Casa</a>
+      <a href="#contato" data-tab="contato">Contato</a>
+    </nav>
+    <button class="bag" id="bag-open" type="button" aria-label="Abrir sacola">SACOLA <span id="bag-count">0</span></button>
+  </div>
+</header>
+<nav class="tabs" aria-label="Abas do site">
+  <div class="wrap">
+    <a class="tab" href="#inicio" data-tab="inicio">Início</a>
+    <a class="tab" href="#tattoo" data-tab="tattoo">Tattoo</a>
+    <a class="tab" href="#artistas" data-tab="artistas">Artistas</a>
+    <a class="tab" href="#loja" data-tab="loja">Loja</a>
+    <a class="tab" href="#videos" data-tab="videos">Vídeos</a>
+    <a class="tab" href="#casa" data-tab="casa">A Casa</a>
+    <a class="tab" href="#contato" data-tab="contato">Contato</a>
+  </div>
+</nav>
+
+<main>
+  <section class="page-hero ph-yellow" data-v="tattoo" hidden>
+    <svg class="ph-st" viewBox="0 0 120 130" aria-hidden="true"><use href="#i-skull"/></svg>
+    <div class="wrap">
+      <span class="crumb"><a href="#inicio">Início</a> / Tattoo</span>
+      <h1>Tattoo</h1>
+      <p>Flash da parede ou projeto feito junto com você. Veja os trabalhos que saíram da casa e como marcar o seu.</p>
+    </div>
+  </section>
+  <section class="page-hero ph-green" data-v="artistas" hidden>
+    <svg class="ph-st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-star"/></svg>
+    <div class="wrap">
+      <span class="crumb"><a href="#inicio">Início</a> / Artistas</span>
+      <h1>Artistas</h1>
+      <p>Quem tatua na Caza. Cada artista tem seu traço: clique no perfil para ver mais trabalhos e chamar no direct.</p>
+    </div>
+  </section>
+  <section class="page-hero ph-pink" data-v="loja" hidden>
+    <svg class="ph-st" viewBox="0 0 120 130" aria-hidden="true"><use href="#i-heart"/></svg>
+    <div class="wrap">
+      <span class="crumb"><a href="#inicio">Início</a> / Loja</span>
+      <h1>Loja</h1>
+      <p>Flashes, peças autorais e joias pequenas e estranhas. Coloque na sacola e mande a lista pelo direct.</p>
+    </div>
+  </section>
+  <section class="page-hero ph-ink" data-v="videos" hidden>
+    <svg class="ph-st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-play"/></svg>
+    <div class="wrap">
+      <span class="crumb"><a href="#inicio">Início</a> / Vídeos</span>
+      <h1>Vídeos</h1>
+      <p>A casa em movimento: o estúdio, a parede e os trabalhos saindo do forno.</p>
+    </div>
+  </section>
+  <section class="page-hero ph-blue" data-v="casa" hidden>
+    <svg class="ph-st" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-moon"/></svg>
+    <div class="wrap">
+      <span class="crumb"><a href="#inicio">Início</a> / A Casa</span>
+      <h1>A Casa</h1>
+      <p>Chão de taco, plantas na janela e uma parede inteira riscada de desenhos.</p>
+    </div>
+  </section>
+  <section class="page-hero ph-yellow" data-v="contato" hidden>
+    <svg class="ph-st" viewBox="0 0 200 120" aria-hidden="true"><use href="#i-eye"/></svg>
+    <div class="wrap">
+      <span class="crumb"><a href="#inicio">Início</a> / Contato</span>
+      <h1>Contato</h1>
+      <p>Chama pra marcar tattoo, perguntar de uma peça ou combinar uma visita.</p>
+    </div>
+  </section>
+  <section class="hero" data-v="inicio">
+    <img class="hero-img" src="img/estudio.jpg" alt="">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--yellow)">Casa de arte · Curitiba</span>
+      <h1>Tattoo<br><span class="o">Roupa</span><br><span class="r">&amp; Joia</span></h1>
+      <p class="hero-lead">Uma casa de arte feita à mão: tatuagem, peças autorais e joias pequenas e estranhas. Pegue uma figurinha da parede e leve pra casa.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="#loja">Ver a loja</a>
+        <a class="btn btn-ghost" href="#tattoo">Montar minha tattoo</a>
+      </div>
+    </div>
+    <div class="hero-stickers" aria-hidden="true">
+      <svg class="a" viewBox="0 0 200 120"><use href="#i-eye"/></svg>
+      <svg class="b" viewBox="0 0 120 120"><use href="#i-star"/></svg>
+      <svg class="c" viewBox="0 0 120 130"><use href="#i-skull"/></svg>
+    </div>
+  </section>
+
+  <nav class="cats" aria-label="Atalhos" data-v="inicio">
+    <div class="wrap">
+      <div class="cat-row">
+        <a class="cat" href="#tattoo"><span class="cat-c"><img src="img/costas.jpg" alt=""></span>Tattoo</a>
+        <a class="cat" href="#loja"><span class="cat-c" style="background:var(--yellow)"><svg viewBox="0 0 120 120"><use href="#i-star"/></svg></span>Flash</a>
+        <a class="cat" href="#videos"><span class="cat-c" style="background:var(--ink)"><svg viewBox="0 0 120 120"><use href="#i-play"/></svg></span>Vídeos</a>
+        <a class="cat" href="#loja"><span class="cat-c" style="background:var(--pink)"><svg viewBox="0 0 120 120"><use href="#i-shirt"/></svg></span>Roupa</a>
+        <a class="cat" href="#loja"><span class="cat-c" style="background:var(--green)"><svg viewBox="0 0 120 120"><use href="#i-ring"/></svg></span>Joia</a>
+        <a class="cat" href="#casa"><span class="cat-c"><img src="img/parede.jpg" alt=""></span>A casa</a>
+        <a class="cat" href="#contato"><span class="cat-c" style="background:var(--off)"><svg viewBox="0 0 60 80"><use href="#i-pin"/></svg></span>Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Trabalhos -->
+  <section class="block" id="trabalhos" data-v="inicio tattoo" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow red">Feito aqui na Caza</span>
+          <h2>Trabalhos</h2>
+          <p>Tatuagens feitas na casa pelos artistas que passam por aqui. Arraste para o lado para ver mais.</p>
+        </div>
+        <div class="car-ctrl"><button type="button" data-car="-1" aria-label="Anterior">←</button><button type="button" data-car="1" aria-label="Próximo">→</button></div>
+      </div>
+      <div class="car" id="car">
+        <a class="work" href="https://www.instagram.com/munhozztattoo" target="_blank" rel="noopener">
+          <div class="work-img"><img src="img/costas.jpg" alt="Tatuagem de fauno com asas cobrindo as costas inteiras, em preto" loading="lazy"><span class="work-tag red">Fechamento</span></div>
+          <div><b>Costas inteiras</b><small>por @munhozztattoo</small></div>
+        </a>
+        <a class="work" href="https://www.instagram.com/maronezzzz" target="_blank" rel="noopener">
+          <div class="work-img"><img src="img/perna-tribal.jpg" alt="Tribal alienígena roxo descendo pela perna" loading="lazy"><span class="work-tag">Tribal</span></div>
+          <div><b>Tribal alienígena</b><small>por @maronezzzz</small></div>
+        </a>
+        <a class="work" href="https://www.instagram.com/munhozztattoo" target="_blank" rel="noopener">
+          <div class="work-img"><img src="img/peito-braco.jpg" alt="Peito e braço fechados com tatuagens em preto e um lettering" loading="lazy"><span class="work-tag">Blackwork</span></div>
+          <div><b>No Mercy</b><small>por @munhozztattoo</small></div>
+        </a>
+        <a class="work" href="https://www.instagram.com/bluetatua" target="_blank" rel="noopener">
+          <div class="work-img"><img src="img/orelha-queer.jpg" alt="Tatuagem tribal freehand ao redor da orelha" loading="lazy" style="object-position:40% 50%"><span class="work-tag">Freehand</span></div>
+          <div><b>Acessório de orelha</b><small>por @bluetatua</small></div>
+        </a>
+        <a class="work" href="https://www.instagram.com/cazanitaa" target="_blank" rel="noopener">
+          <div class="work-img"><img src="img/estudio.jpg" alt="Sessão de tatuagem no estúdio, com carrinho vermelho e janela grande" loading="lazy"><span class="work-tag">Na casa</span></div>
+          <div><b>La Caza</b><small>sessão no estúdio</small></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true" data-v="inicio tattoo loja casa">
+    <div class="marquee-track">
+      <span>Tattoo<i>✦</i>Roupa<i>✦</i>Joia<i>✦</i>Flash da parede<i>✦</i>Feito à mão<i>✦</i>Curitiba<i>✦</i></span>
+      <span>Tattoo<i>✦</i>Roupa<i>✦</i>Joia<i>✦</i>Flash da parede<i>✦</i>Feito à mão<i>✦</i>Curitiba<i>✦</i></span>
+    </div>
+  </div>
+
+  <!-- Vídeos -->
+  <section class="block videos" id="videos-sec" data-v="inicio videos" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow" style="color:var(--yellow)">Assista</span>
+          <h2>Vídeos</h2>
+          <p>O estúdio, a parede de flash e os trabalhos saindo do forno.</p>
+        </div>
+      </div>
+      <div class="vid-grid">
+        <div class="vid">
+          <div class="vid-frame wide">
+<iframe src="https://www.youtube-nocookie.com/embed/d4MQfxg38w8" title="Cazanita no YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <h3>Conheça a Caza</h3>
+          <p>Um passeio pela casa no nosso canal do YouTube.</p>
+        </div>
+        <div class="vid">
+          <div class="vid-frame tall">
+<iframe src="https://www.instagram.com/reel/DdUbbyigj9y/embed" title="Reel da Cazanita no Instagram" allowfullscreen loading="lazy" scrolling="no"></iframe>
+          </div>
+          <h3>Reel da casa</h3>
+          <p>Direto do nosso Instagram.</p>
+        </div>
+      </div>
+      <div class="vid-more">
+        <a class="btn btn-ghost" href="https://www.instagram.com/cazanitaa/reels/" target="_blank" rel="noopener">Ver todos os reels</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=d4MQfxg38w8" target="_blank" rel="noopener">Abrir no YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- A casa -->
+  <section class="split" id="casa-sec" data-v="inicio casa" hidden>
+    <div class="split-img"><img src="img/parede.jpg" alt="Parede da Cazanita grafitada com desenhos coloridos, pôsteres e figurinhas" loading="lazy"><span class="note">sem maldade ✦</span></div>
+    <div class="split-text">
+      <span class="eyebrow red">A casa</span>
+      <h2>Um estúdio com cara de casa</h2>
+      <p>Chão de taco, plantas na janela e uma parede inteira riscada de desenhos. A Cazanita é um lugar pra chegar com calma, conversar sobre a ideia e sair com arte na pele, na roupa ou no dedo.</p>
+      <div class="stats">
+        <div class="stat"><b>2.800+</b><span>seguidores</span></div>
+        <div class="stat"><b>3</b><span>artes num lugar só</span></div>
+        <div class="stat"><b>CWB</b><span>Cândido Lopes, 304</span></div>
+      </div>
+      <div class="hero-ctas"><a class="btn btn-ink" href="#contato">Vem conhecer</a></div>
+    </div>
+  </section>
+
+  <!-- Loja -->
+  <section class="block" id="loja-sec" data-v="inicio loja" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow red">Loja · Flash da parede</span>
+          <h2>Pegue uma figurinha</h2>
+          <p>Coloque na sacola os desenhos que você curtiu e mande a lista pelo direct para combinar tattoo, estampa ou joia.</p>
+        </div>
+      </div>
+      <div class="shop-grid">
+        <div class="prod"><div class="prod-art"><span class="new">Novo</span><svg viewBox="0 0 200 120"><use href="#i-eye"/></svg></div><div><b>Olho grego</b><small>Proteção · colorido</small></div><button class="add" type="button" data-item="Olho grego" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><svg viewBox="0 0 120 130"><use href="#i-skull"/></svg></div><div><b>Caveirinha</b><small>Verde ácido</small></div><button class="add" type="button" data-item="Caveirinha" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><svg viewBox="0 0 120 120"><use href="#i-star"/></svg></div><div><b>Estrela</b><small>Clássico da casa</small></div><button class="add" type="button" data-item="Estrela" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><span class="new">Novo</span><svg viewBox="0 0 100 160"><use href="#i-snake"/></svg></div><div><b>Cobrinha</b><small>Azul elétrico</small></div><button class="add" type="button" data-item="Cobrinha" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><svg viewBox="0 0 120 130"><use href="#i-heart"/></svg></div><div><b>Coração que vê</b><small>Rosa choque</small></div><button class="add" type="button" data-item="Coração que vê" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><svg viewBox="0 0 120 120"><use href="#i-flower"/></svg></div><div><b>Florzinha</b><small>Amarelo sol</small></div><button class="add" type="button" data-item="Florzinha" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><svg viewBox="0 0 120 120"><use href="#i-moon"/></svg></div><div><b>Lua sorrindo</b><small>Linha fina</small></div><button class="add" type="button" data-item="Lua sorrindo" aria-pressed="false">Adicionar</button></div>
+        <div class="prod"><div class="prod-art"><svg viewBox="0 0 60 160"><use href="#i-dagger"/></svg></div><div><b>Adaga</b><small>Old school</small></div><button class="add" type="button" data-item="Adaga" aria-pressed="false">Adicionar</button></div>
+      </div>
+      <p class="shop-note">Os flashes acima são exemplos do estilo da casa. A parede de verdade muda sempre: veja os desenhos disponíveis no Instagram.</p>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section class="block how" id="como" data-v="tattoo" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow red">Como funciona</span>
+          <h2>Monte sua tattoo</h2>
+          <p>Do desenho até a sessão, em três passos.</p>
+        </div>
+        <a class="btn btn-red" href="#contato">Quero marcar</a>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><h3>Escolha o desenho</h3><p>Pegue um flash da parede ou mande sua ideia com referências.</p></div>
+        <div class="step"><span class="step-n">2</span><h3>Tamanho e lugar</h3><p>Conta onde quer no corpo e o tamanho aproximado. O desenho é ajustado pra você.</p></div>
+        <div class="step"><span class="step-n">3</span><h3>Marque o dia</h3><p>Chama no WhatsApp ou no direct, combina orçamento e escolhe a data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="artistas-sec" data-v="artistas tattoo" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow red">Quem tatua aqui</span>
+          <h2>Artistas da casa</h2>
+          <p>Cada um com seu traço. Escolha pelo estilo e chame direto no perfil.</p>
+        </div>
+      </div>
+      <div class="artists">
+        <article class="artist">
+          <div class="artist-img"><img src="img/costas.jpg" alt="Fechamento de costas por @munhozztattoo" loading="lazy"><svg class="st" viewBox="0 0 120 130" aria-hidden="true"><use href="#i-skull"/></svg></div>
+          <div class="artist-body">
+            <h3>@munhozztattoo</h3>
+            <div class="style"><span>Blackwork</span><span>Fechamentos</span></div>
+            <p>Peças grandes em preto, de costas inteiras a peito e braço fechados.</p>
+            <a class="btn btn-yellow" href="https://www.instagram.com/munhozztattoo" target="_blank" rel="noopener">Ver perfil</a>
+          </div>
+        </article>
+        <article class="artist">
+          <div class="artist-img"><img src="img/perna-tribal.jpg" alt="Tribal na perna por @maronezzzz" loading="lazy"><svg class="st" viewBox="0 0 100 160" aria-hidden="true"><use href="#i-snake"/></svg></div>
+          <div class="artist-body">
+            <h3>@maronezzzz</h3>
+            <div class="style"><span>Tribal</span><span>Cor</span></div>
+            <p>Tribais alienígenas desenhados pro corpo, com cor e muito movimento.</p>
+            <a class="btn btn-green" href="https://www.instagram.com/maronezzzz" target="_blank" rel="noopener">Ver perfil</a>
+          </div>
+        </article>
+        <article class="artist">
+          <div class="artist-img"><img src="img/orelha-queer.jpg" alt="Tatuagem freehand na orelha por @bluetatua" loading="lazy" style="object-position:38% 50%"><svg class="st" viewBox="0 0 120 130" aria-hidden="true"><use href="#i-heart"/></svg></div>
+          <div class="artist-body">
+            <h3>@bluetatua</h3>
+            <div class="style"><span>Freehand</span><span>Queer</span></div>
+            <p>Freehand desenhado direto na pele. Tatuagens queer para pessoas queer.</p>
+            <a class="btn btn-pink" href="https://www.instagram.com/bluetatua" target="_blank" rel="noopener">Ver perfil</a>
+          </div>
+        </article>
+      </div>
+      <div class="guest">
+        <div><h3>Artista convidado</h3><p>A casa recebe artistas de fora com frequência. As datas de guest saem primeiro no Instagram.</p></div>
+        <a class="btn btn-ink" href="https://www.instagram.com/cazanitaa" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="block" id="contato-sec" data-v="contato casa" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow red">Contato</span>
+          <h2>Vem pra Caza</h2>
+          <p>Chama pra marcar tattoo, perguntar de uma peça ou combinar uma visita.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="cbox">
+          <h3>Telefone / WhatsApp</h3>
+          <!-- TROCAR: coloque aqui o número real -->
+          <span class="ph-warn">⚠ Trocar pelo número real</span>
+          <span class="big"><span class="placeholder" id="phone">(41) 9XXXX-XXXX</span></span>
+          <p>Atendimento por mensagem para orçamento e agenda.</p>
+          <div class="row">
+            <a class="btn btn-green" href="https://wa.me/5541900000000" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="btn" type="button" data-copy="phone">Copiar</button>
+          </div>
+        </div>
+        <div class="cbox">
+          <h3>Endereço</h3>
+          <span class="big" id="addr">Rua Cândido Lopes, 304<br>Curitiba · PR</span>
+          <p>Passa lá pra conhecer a parede.</p>
+          <div class="row">
+            <a class="btn btn-yellow" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Candido+Lopes+304+Curitiba" target="_blank" rel="noopener">Como chegar</a>
+            <button class="btn" type="button" data-copy="addr">Copiar</button>
+          </div>
+        </div>
+        <div class="cbox">
+          <h3>Instagram</h3>
+          <span class="big">@cazanitaa</span>
+          <p>Flashes novos, agenda aberta e bastidores. O direct também serve pra marcar.</p>
+          <div class="row"><a class="btn btn-pink" href="https://www.instagram.com/cazanitaa" target="_blank" rel="noopener">Abrir Instagram</a></div>
+        </div>
+      </div>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Candido+Lopes+304+Curitiba" target="_blank" rel="noopener">
+        <span><svg viewBox="0 0 60 80" aria-hidden="true"><use href="#i-pin"/></svg>Rua Cândido Lopes, 304 · Curitiba</span>
+        <span>Abrir no mapa ↗</span>
+      </a>
+    </div>
+  </section>
+  <section class="cta-band" data-v="inicio tattoo artistas loja videos">
+    <div class="wrap">
+      <h2>Bora marcar?</h2>
+      <div class="hero-ctas"><a class="btn btn-ink" href="#contato">Falar com a Caza</a><a class="btn" href="https://www.instagram.com/cazanitaa" target="_blank" rel="noopener">@cazanitaa</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big-logo">CAZANITA</div>
+    <nav class="hero-ctas" aria-label="Rodapé"><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#inicio">Início</a><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#tattoo">Tattoo</a><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#artistas">Artistas</a><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#loja">Loja</a><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#videos">Vídeos</a><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#casa">A Casa</a><a class="tab" style="background:transparent;color:var(--white);border-color:#555" href="#contato">Contato</a></nav>
+    <div class="row">
+      <span>Tattoo, roupa &amp; joia · Rua Cândido Lopes, 304 · Curitiba</span>
+      <span>© 2026 Cazanita · <a href="https://www.instagram.com/cazanitaa" target="_blank" rel="noopener">@cazanitaa</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-bg" id="drawer-bg" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Sacola">
+  <div class="drawer-head"><h2>Sacola</h2><button class="x" id="bag-close" type="button" aria-label="Fechar sacola">×</button></div>
+  <ul id="bag-list"></ul>
+  <div class="drawer-foot">
+    <p>Copie a lista e mande no direct do Instagram para combinar.</p>
+    <button class="btn btn-ink" id="bag-copy" type="button">Copiar lista</button>
+    <a class="btn btn-red" href="https://www.instagram.com/cazanitaa" target="_blank" rel="noopener">Abrir direct @cazanitaa</a>
+  </div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  var bag = [];
+  try { bag = JSON.parse(localStorage.getItem('caza-bag') || '[]') || []; } catch (e) { bag = []; }
+  var count = document.getElementById('bag-count'), list = document.getElementById('bag-list');
+  var drawer = document.getElementById('drawer'), bg = document.getElementById('drawer-bg'), toast = document.getElementById('toast'), tId;
+  function say(m) { toast.textContent = m; toast.hidden = false; clearTimeout(tId); tId = setTimeout(function () { toast.hidden = true; }, 2200); }
+  function save() { try { localStorage.setItem('caza-bag', JSON.stringify(bag)); } catch (e) {} }
+  function render() {
+    count.textContent = bag.length; list.innerHTML = '';
+    if (!bag.length) { var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Sua sacola está vazia. Escolha uma figurinha na loja.'; list.appendChild(li); }
+    bag.forEach(function (n) {
+      var li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button');
+      s.textContent = n; b.type = 'button'; b.textContent = 'Tirar'; b.onclick = function () { toggle(n); };
+      li.appendChild(s); li.appendChild(b); list.appendChild(li);
+    });
+    document.querySelectorAll('.add').forEach(function (btn) { var on = bag.indexOf(btn.dataset.item) > -1; btn.setAttribute('aria-pressed', on); btn.textContent = on ? 'Na sacola ✓' : 'Adicionar'; });
+  }
+  function toggle(n) { var i = bag.indexOf(n); if (i > -1) { bag.splice(i, 1); say(n + ' saiu da sacola'); } else { bag.push(n); say(n + ' foi pra sacola'); } save(); render(); }
+  document.querySelectorAll('.add').forEach(function (b) { b.addEventListener('click', function () { toggle(b.dataset.item); }); });
+  function open(v) { drawer.hidden = !v; bg.hidden = !v; }
+  document.getElementById('bag-open').onclick = function () { open(true); };
+  document.getElementById('bag-close').onclick = function () { open(false); };
+  bg.onclick = function () { open(false); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  function copy(text, el) {
+    function fb() { if (el) { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } say('Selecionado. Use Ctrl+C para copiar'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say('Copiado'); }, fb); else fb();
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var el = document.getElementById(b.dataset.copy); copy(el.innerText.replace(/\n/g, ' · '), el); }); });
+  document.getElementById('bag-copy').onclick = function () { if (!bag.length) { say('A sacola está vazia'); return; } copy('Oi, Cazanita! Quero saber dessas figurinhas: ' + bag.join(', '), list); };
+  var car = document.getElementById('car');
+  document.querySelectorAll('[data-car]').forEach(function (b) { b.addEventListener('click', function () { car.scrollBy({ left: Number(b.dataset.car) * car.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  var views = ['inicio','tattoo','artistas','loja','videos','casa','contato'];
+  function route() {
+    var v = (location.hash || '').slice(1);
+    if (views.indexOf(v) < 0) v = 'inicio';
+    document.querySelectorAll('[data-v]').forEach(function (el) { el.hidden = el.dataset.v.split(' ').indexOf(v) < 0; });
+    document.querySelectorAll('[data-tab]').forEach(function (a) { if (a.dataset.tab === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var cur = document.querySelector('.tabs [aria-current]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    open(false);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  render();
+})();
+</script>
+
+</body>
+</html>
